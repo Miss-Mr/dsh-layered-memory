@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Layered memory",
+    "description": "Global and per-project long-term memory for agents: injects a memory index into prompts, lets agents save, read, and forget memories, and adds a Memory panel to the Web UI."
+  }
+}

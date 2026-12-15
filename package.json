@@ -1,0 +1,62 @@
+{
+  "name": "dsh-layered-memory",
+  "version": "1.0.0",
+  "description": "Global and per-project layered long-term memory for DeepSeek Harness agents, with a Web memory panel.",
+  "license": "MIT",
+  "author": "Miss-Mr",
+  "type": "module",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "memory",
+    "agent-memory",
+    "layered-memory"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Miss-Mr/dsh-layered-memory.git"
+  },
+  "homepage": "https://github.com/Miss-Mr/dsh-layered-memory#readme",
+  "bugs": {
+    "url": "https://github.com/Miss-Mr/dsh-layered-memory/issues"
+  },
+  "scripts": {
+    "test": "node --test tests/store.test.mjs tests/memory.test.mjs tests/plugin.test.mjs tests/routes.test.mjs tests/client.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "memory.js",
+    "routes.js",
+    "store.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
